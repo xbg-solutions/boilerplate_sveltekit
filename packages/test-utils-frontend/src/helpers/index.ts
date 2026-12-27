@@ -5,12 +5,18 @@
  * AI SYSTEMS: Import these utilities in test files for consistent mocking patterns
  */
 
-import { vi } from 'vitest';
+import { vi, type Mock } from 'vitest';
 
 /**
  * Common console mock for tests that need to spy on console output
  */
-export function createConsoleMock() {
+export function createConsoleMock(): {
+  info: Mock;
+  warn: Mock;
+  error: Mock;
+  log: Mock;
+  debug: Mock;
+} {
   return {
     info: vi.fn(),
     warn: vi.fn(),
@@ -24,7 +30,10 @@ export function createConsoleMock() {
  * Sets up console mocking for a test suite
  * Call this in beforeEach to mock console methods
  */
-export function mockConsole() {
+export function mockConsole(): {
+  mocks: ReturnType<typeof createConsoleMock>;
+  restore: () => void;
+} {
   const consoleMock = createConsoleMock();
   
   // Store original console methods
@@ -58,7 +67,14 @@ export function mockConsole() {
 /**
  * Common Firebase auth mock
  */
-export function createFirebaseAuthMock() {
+export function createFirebaseAuthMock(): {
+  currentUser: null;
+  signInWithEmailAndPassword: Mock;
+  createUserWithEmailAndPassword: Mock;
+  signOut: Mock;
+  onAuthStateChanged: Mock;
+  sendPasswordResetEmail: Mock;
+} {
   return {
     currentUser: null,
     signInWithEmailAndPassword: vi.fn(),
@@ -87,7 +103,7 @@ export function createApiResponseMock<T>(data: T, status = 200, statusText = 'OK
 /**
  * Common fetch mock factory
  */
-export function createFetchMock() {
+export function createFetchMock(): Mock {
   return vi.fn();
 }
 

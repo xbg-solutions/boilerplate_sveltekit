@@ -1,12 +1,20 @@
 /**
  * Mock validation utilities for test isolation
  */
-import { vi } from 'vitest';
+import { vi, type Mock } from 'vitest';
+
+type FirebaseMockEntry =
+  | { returns: Mock; type: 'resolved' }
+  | { returns: { currentUser: null }; type: 'resolved' }
+  | { returns: { success: false; data: null }; type: 'resolved' }
+  | { returns: { success: false; error: { message: string } }; type: 'direct' }
+  | { returns: undefined; type: 'resolved' }
+  | { returns: string; type: 'resolved' };
 
 /**
  * Standard Firebase mock configuration that should be consistent across all tests
  */
-export const STANDARD_FIREBASE_MOCKS = {
+export const STANDARD_FIREBASE_MOCKS: Record<string, FirebaseMockEntry> = {
   getFirebaseAuth: { returns: { currentUser: null }, type: 'resolved' },
   safeGetCurrentUser: { returns: { success: false, data: null }, type: 'resolved' },
   subscribeToAuthChanges: { returns: vi.fn(), type: 'resolved' },
