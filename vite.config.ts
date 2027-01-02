@@ -3,10 +3,11 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import { visualizer } from 'rollup-plugin-visualizer';
+import { svelteKitOptions } from './sveltekit.options';
 
 export default defineConfig({
   plugins: [
-    sveltekit(),
+    sveltekit(svelteKitOptions),
     // Bundle analyzer - only when ANALYZE=true
     ...(process.env.ANALYZE ? [visualizer({
       filename: 'dist/bundle-analysis.html',
@@ -60,6 +61,9 @@ export default defineConfig({
       output: {
         manualChunks: (id) => {
           // Vendor chunks for better caching
+          // SvelteKit's client runtime must keep its own entry chunk: the build
+          // fails ("Could not find the client runtime chunk") if it is merged.
+          if (id.includes('/@sveltejs/kit/')) return;
           if (id.includes('node_modules')) {
             if (id.includes('firebase')) return 'firebase';
             if (id.includes('flowbite-svelte') || id.includes('lucide-svelte')) return 'ui-lib';

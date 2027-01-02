@@ -718,7 +718,7 @@ function generateMonoRepoScript(cfg) {
     ``,
     `echo ""`,
     `echo "Remaining in frontend/:"`,
-    `echo "  package.json, src/, vite.config.ts, svelte.config.js, etc."`,
+    `echo "  package.json, src/, vite.config.ts, sveltekit.options.ts, etc."`,
     `echo ""`,
     `echo "Remaining in project root (or functions/):"`,
     `echo "  firebase.json, .firebaserc, firestore.rules, storage.rules, cors.json"`,

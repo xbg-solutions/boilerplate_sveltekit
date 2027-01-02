@@ -5,6 +5,11 @@ Consumer-facing detail lives in `UPGRADING.md`.
 ## 2.2.0 — in progress (not published)
 - New `bpsk-utils-presence` (presence channel and types); bpsk-core bumped to 2.2.0 as its
   peer. All other packages still need aligning to 2.2.0 before publish (RELEASING.md).
+- Toolchain majors: SvelteKit 3, Vite 8, Vitest 5, TypeScript 6, Firebase 13, jsdom 29;
+  the repo now needs Node 24.12+. `npm audit` 43 → 0. Package peer ranges widened, so
+  consumers can stay on SvelteKit 2.12+ and Firebase 11/12.
+- Production build renders again: the vendor chunk no longer swallows SvelteKit's runtime.
+- `npm ci` runs `svelte-kit sync`, so check and tests work on a fresh clone.
 - Carries everything from 2.1.1 below.
 
 ## 2.1.1 — 2026-09-05 (committed, tagged, not published; superseded by 2.2.0)

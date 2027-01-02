@@ -15,7 +15,7 @@ Master reference for the XBG Solutions SvelteKit 5 boilerplate. Use it to orient
 
 A production-ready SvelteKit 5 foundation for **agentic, AI-assisted development**. Opinionated constraints guide agents to one-shot success.
 
-- **SvelteKit 2** with **Svelte 5** runes and strict TypeScript
+- **SvelteKit 3** with **Svelte 5** runes and strict TypeScript
 - **Firebase Auth** (email-link, phone)
 - **Tailwind CSS 3** with three-tier component system (basic atoms, extended atoms, 450+ blocks)
 - **Vitest** test suite

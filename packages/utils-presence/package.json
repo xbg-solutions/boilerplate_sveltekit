@@ -19,10 +19,10 @@
   },
   "peerDependencies": {
     "@xbg.solutions/bpsk-core": "^2.2.0",
-    "firebase": "^11.0.0 || ^12.0.0"
+    "firebase": "^11.0.0 || ^12.0.0 || ^13.0.0"
   },
   "devDependencies": {
     "@xbg.solutions/bpsk-core": "^2.2.0",
-    "firebase": "^12.11.0"
+    "firebase": "^13.5.1"
   }
 }

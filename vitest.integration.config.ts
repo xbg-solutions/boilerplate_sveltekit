@@ -2,9 +2,10 @@
 import { defineConfig } from 'vitest/config';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { resolve } from 'path';
+import { svelteOptions } from './sveltekit.options';
 
 export default defineConfig({
-  plugins: [svelte({ hot: !process.env.VITEST })],
+  plugins: [svelte({ configFile: false, ...svelteOptions })],
   test: {
     include: ['__tests__/integration/**/*.{test,spec}.{js,ts}'],
     environment: 'jsdom',
@@ -16,7 +17,7 @@ export default defineConfig({
     maxConcurrency: 1,
     pool: 'threads', // Use threads for integration tests
     alias: {
-      '$app/stores': resolve(__dirname, './__tests__/mocks/$app/stores.js'),
+      '$app/state': resolve(__dirname, './__tests__/mocks/$app/state.js'),
       '$app/navigation': resolve(__dirname, './__tests__/mocks/$app/navigation.js'),
       '$app/environment': resolve(__dirname, './__tests__/mocks/$app/environment.js')
     },

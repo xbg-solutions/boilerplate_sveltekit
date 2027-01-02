@@ -3,7 +3,7 @@
   Universal Layout for SPA Mode with Standardized Spinner
 -->
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { browser } from '$app/environment';
   import '../app.css';
 
@@ -166,7 +166,7 @@
   });
 
   // Define different route types
-  let currentPath = $derived($page.url.pathname);
+  let currentPath = $derived(page.url.pathname);
 
   // Handle logout
   function handleLogout(event: Event): void {

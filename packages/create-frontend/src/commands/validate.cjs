@@ -171,7 +171,6 @@ function validateFiles() {
     { path: 'src/app.html', desc: 'App HTML template' },
     { path: 'src/routes/+page.svelte', desc: 'Home page' },
     { path: 'src/lib/config/app.config.ts', desc: 'App configuration' },
-    { path: 'svelte.config.js', desc: 'Svelte config' },
     { path: 'vite.config.ts', desc: 'Vite config' },
     { path: 'tsconfig.json', desc: 'TypeScript config' }
   ];

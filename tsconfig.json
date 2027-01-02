@@ -1,5 +1,5 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
   "compilerOptions": {
     "allowJs": false,
     "checkJs": false,
@@ -9,13 +9,40 @@
     "skipLibCheck": true,
     "sourceMap": true,
     "strict": true,
-    "noEmit": true
+    "noEmit": true,
+    // Setting paths replaces the ones from $app/tsconfig, so $lib and $components
+    // are repeated. The packages resolve to SOURCE, mirroring vite.config.ts:
+    // their built lib/ does not exist on a fresh clone.
+    "paths": {
+      "$lib": ["./src/lib"],
+      "$lib/*": ["./src/lib/*"],
+      "$components": ["./src/lib/components"],
+      "$components/*": ["./src/lib/components/*"],
+      "@xbg.solutions/bpsk-core": ["./packages/core/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-firebase-auth": ["./packages/utils-firebase-auth/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-api-client": ["./packages/utils-api-client/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-csrf": ["./packages/utils-csrf/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-sanitizer": ["./packages/utils-sanitizer/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-rbac": ["./packages/utils-rbac/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-secure-storage": ["./packages/utils-secure-storage/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-tab-sync": ["./packages/utils-tab-sync/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-recaptcha": ["./packages/utils-recaptcha/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-seo": ["./packages/utils-seo/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-sse": ["./packages/utils-sse/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-performance": ["./packages/utils-performance/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-file-upload": ["./packages/utils-file-upload/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-mutex": ["./packages/core/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-state-manager": ["./packages/utils-state-manager/src/index.ts"],
+      "@xbg.solutions/bpsk-utils-event-bus": ["./packages/core/src/index.ts"],
+      "@xbg.solutions/bpsk-test-utils": ["./packages/test-utils-frontend/src/index.ts"]
+    }
   },
   "include": [
     ".svelte-kit/ambient.d.ts",
     ".svelte-kit/non-ambient.d.ts",
     ".svelte-kit/types/**/$types.d.ts",
     "vite.config.ts",
+    "sveltekit.options.ts",
     "src/**/*.ts",
     "src/**/*.svelte",
     "vitest.setup.ts"

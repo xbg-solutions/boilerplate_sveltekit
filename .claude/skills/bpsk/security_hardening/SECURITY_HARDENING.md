@@ -32,7 +32,7 @@ The project has been hardened against common web security threats while maintain
 - `Referrer-Policy: strict-origin-when-cross-origin` - Controls referrer information
 - `Permissions-Policy` - Disables unnecessary browser features
 - `Strict-Transport-Security: max-age=31536000; includeSubDomains` - Enforces HTTPS
-- `Content-Security-Policy: frame-ancestors 'none'` - Anti-framing only; the FULL CSP is NOT in `firebase.json` (see section 9 — it is generated hash-mode by SvelteKit from `kit.csp` in `svelte.config.js` and delivered as a `<meta>` tag)
+- `Content-Security-Policy: frame-ancestors 'none'` - Anti-framing only; the FULL CSP is NOT in `firebase.json` (see section 9 — it is generated hash-mode by SvelteKit from `csp` in `sveltekit.options.ts` and delivered as a `<meta>` tag)
 
 **Impact**: Protects against XSS, clickjacking, and other injection attacks
 
@@ -52,7 +52,7 @@ The project has been hardened against common web security threats while maintain
 - **Rate Limit Headers**: Adds informational rate limit headers to responses
 - **Environment Awareness**: Different CSP rules for development vs production
 
-**Important (adapter-static)**: these hooks run only in the dev server and at prerender time — they are NOT active on the deployed static site. Production headers come from `firebase.json`; the production CSP comes from `kit.csp` in `svelte.config.js`.
+**Important (adapter-static)**: these hooks run only in the dev server and at prerender time — they are NOT active on the deployed static site. Production headers come from `firebase.json`; the production CSP comes from `csp` in `sveltekit.options.ts`.
 
 **Impact**: Parity between dev and production security posture; better development experience
 
@@ -203,7 +203,7 @@ btoa(String.fromCharCode(...array))
 **What Changed**: A full-app security sweep (commit `4726d9f` and follow-ups) verified the client, server, Firebase, and secrets surfaces and fixed everything critical/high.
 
 **CSP Consolidation**:
-- The production CSP moved to `kit.csp` in `svelte.config.js` (hash mode — no `unsafe-inline`/`unsafe-eval` for scripts; SvelteKit's inline hydration script is hash-allowlisted)
+- The production CSP moved to `csp` in `sveltekit.options.ts` (hash mode — no `unsafe-inline`/`unsafe-eval` for scripts; SvelteKit's inline hydration script is hash-allowlisted)
 - `firebase.json` now carries ONLY `frame-ancestors 'none'` as its CSP (a directive that must be an HTTP header) plus the non-CSP headers — do not re-add a full CSP there; it would intersect with the meta CSP and block hydration
 - `X-XSS-Protection` set to `0` per modern guidance
 
@@ -344,17 +344,15 @@ const throttledSearch = throttle(
 
 ### Customizing Security Headers
 
-**To add custom CSP rules** — the production CSP lives in `svelte.config.js`, not `security.ts`:
+**To add custom CSP rules** — the production CSP lives in `sveltekit.options.ts`, not `security.ts`:
 
 ```javascript
-// svelte.config.js — this is what ships to production (hash-mode meta CSP)
-kit: {
-  csp: {
-    mode: 'hash',
-    directives: {
-      'script-src': ['self', 'https://your-custom-cdn.com'],  // Add here
-      // ... rest of config
-    }
+// sveltekit.options.ts — this is what ships to production (hash-mode meta CSP)
+csp: {
+  mode: 'hash',
+  directives: {
+    'script-src': ['self', 'https://your-custom-cdn.com'],  // Add here
+    // ... rest of config
   }
 }
 ```
@@ -386,7 +384,7 @@ curl -s https://your-domain.com | grep -o 'http-equiv="content-security-policy"[
 1. Open your app in Chrome
 2. Open DevTools > Console
 3. Look for CSP violation errors
-4. If you see violations, adjust `kit.csp` in `svelte.config.js` (production) and `security.ts` (dev)
+4. If you see violations, adjust `csp` in `sveltekit.options.ts` (production) and `security.ts` (dev)
 
 ### 3. Test Firebase Security Rules
 
@@ -487,7 +485,7 @@ App Check only protects services where enforcement is enabled:
 
 ### CSP Strictness
 
-The production CSP (`kit.csp` in `svelte.config.js`, hash mode) has NO `unsafe-inline`/`unsafe-eval` for scripts — SvelteKit's inline hydration script is covered by a generated hash. `style-src` does include `'unsafe-inline'`:
+The production CSP (`csp` in `sveltekit.options.ts`, hash mode) has NO `unsafe-inline`/`unsafe-eval` for scripts — SvelteKit's inline hydration script is covered by a generated hash. `style-src` does include `'unsafe-inline'`:
 - This is needed for component-scoped styles in Svelte + Tailwind
 - It permits style injection, not script execution — the one accepted soft spot
 - Monitor CSP violations in browser console
@@ -602,7 +600,7 @@ firebase deploy --only storage,firestore:rules
 
 **Solution**:
 1. Check browser console for CSP violation messages
-2. Add allowed domains to `kit.csp` in `svelte.config.js` (this is the production CSP)
+2. Add allowed domains to `csp` in `sveltekit.options.ts` (this is the production CSP)
 3. Mirror the change in `src/lib/config/security.ts` (dev-server CSP)
 4. Redeploy: `firebase deploy --only hosting`
 5. Do NOT add a full CSP to `firebase.json` — it would intersect with the meta CSP and block hydration
@@ -631,7 +629,7 @@ firebase deploy --only storage,firestore:rules
 - [x] Rate limiting utilities created
 - [x] Deployment checklist created
 - [x] Documentation completed
-- [x] CSP consolidated to hash-mode `kit.csp` (2026-07)
+- [x] CSP consolidated to hash-mode `csp` (2026-07)
 - [x] Open-redirect protection via `safeRedirectUrl()` (2026-07)
 - [x] XSS sinks audited — no user-controlled `{@html}` (2026-07)
 - [x] Rules wired into `firebase.json` and deployable (2026-07)

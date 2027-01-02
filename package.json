@@ -13,7 +13,7 @@
     "src",
     "static",
     "build.js",
-    "svelte.config.js",
+    "sveltekit.options.ts",
     "vite.config.ts",
     "tailwind.config.cjs",
     "postcss.config.cjs",
@@ -54,55 +54,63 @@
     "generate:service": "node __scripts__/generate-service.cjs",
     "build:packages": "npm run build --workspaces --if-present",
     "clean:packages": "npm run clean --workspaces --if-present",
+    "prepare": "svelte-kit sync",
     "postinstall": "echo '\n✅ Dependencies installed!\n🚀 Run npm run setup to configure your project\n'",
     "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@sveltejs/adapter-auto": "^4.0.0",
-    "@sveltejs/adapter-static": "^3.0.8",
-    "@sveltejs/kit": "^2.20.6",
-    "@sveltejs/vite-plugin-svelte": "^5.0.3",
-    "@tailwindcss/typography": "^0.5.19",
+    "@sveltejs/adapter-auto": "^10.0.0",
+    "@sveltejs/adapter-static": "^4.0.3",
+    "@sveltejs/kit": "^3.7.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tailwindcss/typography": "^0.5.20",
     "@testing-library/jest-dom": "^6.9.0",
-    "@testing-library/svelte": "^5.2.8",
+    "@testing-library/svelte": "^5.4.2",
     "@testing-library/user-event": "^14.6.1",
     "@tsconfig/svelte": "^5.0.4",
+    "@types/node": "^24.12.0",
     "@typescript-eslint/eslint-plugin": "^8.57.0",
     "@typescript-eslint/parser": "^8.57.0",
-    "@vitest/coverage-v8": "^3.2.4",
+    "@vitest/coverage-v8": "^5.1.2",
     "autoprefixer": "^10.4.16",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "eslint": "^10.0.1",
     "eslint-plugin-svelte": "^3.15.0",
-    "firebase-admin": "^14.2.0",
+    "firebase-admin": "^14.7.0",
     "jest-axe": "^10.0.0",
-    "jsdom": "^24.1.3",
+    "jsdom": "^29.1.1",
     "lucide-svelte": "^0.544.0",
     "postcss": "^8.4.31",
     "rollup-plugin-visualizer": "^6.0.3",
-    "svelte-check": "^4.1.5",
+    "svelte-check": "^4.8.2",
     "tailwind-merge": "^3.3.1",
     "tailwind-variants": "^3.1.1",
     "terser": "^5.39.0",
-    "typescript": "^5.8.2",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.67.0",
-    "vite": "^6.4.2",
+    "vite": "^8.4.6",
     "vite-bundle-analyzer": "^1.2.3"
   },
   "dependencies": {
     "@material-symbols/font-400": "^0.29.1",
     "@material-symbols/svg-400": "^0.29.1",
     "chart.js": "^4.5.1",
-    "firebase": "^11.4.0",
+    "firebase": "^13.5.1",
     "simple-icons": "^16.11.0",
-    "svelte": "^5.53.6",
+    "svelte": "^5.64.0",
     "tailwindcss": "^3.3.5",
-    "vitest": "^3.0.8"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "cookie": "^1.0.2",
-    "@tootallnate/once": "^3.0.1"
+    "@tootallnate/once": "^3.0.1",
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    }
+  },
+  "engines": {
+    "node": ">=24.12"
   }
 }

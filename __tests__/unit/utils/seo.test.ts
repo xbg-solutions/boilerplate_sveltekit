@@ -72,7 +72,9 @@ import {
 
 // Performance mock setup (moved from global setup)
 const mockPerformance = {
-  getEntriesByType: vi.fn(() => [])
+  getEntriesByType: vi.fn(() => []),
+  // Svelte reads performance.now() when Testing Library loads its wrapper
+  now: () => Date.now()
 };
 
 // Capture originals so afterAll can restore them — leaking these replacements

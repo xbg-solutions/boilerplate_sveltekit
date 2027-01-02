@@ -6,7 +6,7 @@
   that they don't have permission to view.
 -->
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { Card, Button, Alert, AlertDescription } from '$lib/components/ui';
   import { authService } from '@xbg.solutions/bpsk-utils-firebase-auth';
   import { AUTH_ROUTES } from '$lib/constants/auth.constants';
@@ -16,7 +16,7 @@
   const userClaims = authService.getUserClaims();
 
   // Get the path that was attempted from query parameters
-  let attemptedPath = $derived($page.url.searchParams.get('path') || '');
+  let attemptedPath = $derived(page.url.searchParams.get('path') || '');
 
   // Handle logout
   function handleLogout() {

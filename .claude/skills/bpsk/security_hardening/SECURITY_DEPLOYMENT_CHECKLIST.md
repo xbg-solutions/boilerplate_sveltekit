@@ -30,7 +30,7 @@ This checklist must be completed before deploying to production. Check off each 
   # Test with curl
   curl -I https://your-domain.com
   ```
-  - [ ] Confirm `Content-Security-Policy: frame-ancestors 'none'` header is present (the FULL CSP is a `<meta>` tag in the served HTML, generated from `kit.csp` in `svelte.config.js` — check the page source, not the headers)
+  - [ ] Confirm `Content-Security-Policy: frame-ancestors 'none'` header is present (the FULL CSP is a `<meta>` tag in the served HTML, generated from `csp` in `sveltekit.options.ts` — check the page source, not the headers)
   - [ ] Verify HSTS header is applied
 
 - [ ] **Firebase App Check Enabled**
@@ -88,8 +88,8 @@ This checklist must be completed before deploying to production. Check off each 
 
 - [ ] **CSP Verified**
   - [ ] Test CSP doesn't break functionality
-  - [ ] Script sources hash-allowlisted (`kit.csp` mode: 'hash' — no `unsafe-inline`/`unsafe-eval` for scripts)
-  - [ ] External resources properly whitelisted in `svelte.config.js`
+  - [ ] Script sources hash-allowlisted (`csp` mode: 'hash' — no `unsafe-inline`/`unsafe-eval` for scripts)
+  - [ ] External resources properly whitelisted in `sveltekit.options.ts`
   - [ ] Test with browser console (should show no CSP violations)
 
 - [ ] **CORS Configuration**
