@@ -1,5 +1,5 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
   "compilerOptions": {
     "allowJs": false,
     "checkJs": false,
@@ -16,6 +16,7 @@
     ".svelte-kit/non-ambient.d.ts",
     ".svelte-kit/types/**/$types.d.ts",
     "vite.config.ts",
+    "sveltekit.options.ts",
     "src/**/*.ts",
     "src/**/*.svelte",
     "vitest.setup.ts"

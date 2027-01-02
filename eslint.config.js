@@ -2,7 +2,6 @@ import js from '@eslint/js';
 import globals from 'globals';
 import svelte from 'eslint-plugin-svelte';
 import tseslint from 'typescript-eslint';
-import svelteConfig from './svelte.config.js';
 
 /**
  * Flat config (eslint 9+). There was previously NO config file at all, and the
@@ -96,7 +95,7 @@ export default [
   {
     files: ['**/*.svelte', '**/*.svelte.ts'],
     languageOptions: {
-      parserOptions: { parser: tseslint.parser, svelteConfig },
+      parserOptions: { parser: tseslint.parser },
     },
     plugins: { svelte },
     // Part of the baseline described above — see that comment for counts and

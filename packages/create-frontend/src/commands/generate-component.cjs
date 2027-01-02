@@ -120,7 +120,7 @@ function generateComponentTemplate() {
 </div>`,
 
     page: `<script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { onMount } from 'svelte';
   import { authService } from '$lib/services/auth';
   import { Button } from '$lib/components/ui/button';
@@ -190,7 +190,7 @@ function generateComponentTemplate() {
 </div>`,
 
     layout: `<script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { authService } from '$lib/services/auth';
   import { Button } from '$lib/components/ui/button';
   

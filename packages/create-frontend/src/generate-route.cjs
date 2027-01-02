@@ -103,7 +103,7 @@ function generatePageTemplate() {
     authGuard({
       requiredRoles: ${JSON.stringify(options.roles)},
       redirectTo: '/login',
-      currentPath: $page.url.pathname
+      currentPath: page.url.pathname
     });
   });` : '';
   
@@ -111,7 +111,7 @@ function generatePageTemplate() {
   $: hasRequiredRole = ${options.roles.map(role => `$claims?.roles?.includes('${role}')`).join(' || ')};` : '';
 
   return `<script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { onMount } from 'svelte';${authImport}
   import { Button } from '$lib/components/ui/button';
   import { Card, CardHeader, CardTitle, CardContent } from '$lib/components/ui/card';
@@ -226,12 +226,12 @@ function generateLayoutTemplate() {
     authGuard({
       requiredRoles: ${JSON.stringify(options.roles)},
       redirectTo: '/login',
-      currentPath: $page.url.pathname
+      currentPath: page.url.pathname
     });
   });` : '';
 
   return `<script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { onMount } from 'svelte';${authImport}
   import { Button } from '$lib/components/ui/button';
   ${options.withLoad ? "import type { LayoutData } from './$types';" : ''}
@@ -648,13 +648,13 @@ export const actions: Actions = {
 // Generate error page
 function generateErrorTemplate() {
   return `<script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { Button } from '$lib/components/ui/button';
   import { Card, CardHeader, CardTitle, CardContent } from '$lib/components/ui/card';
   
-  $: error = $page.error;
-  $: errorMessage = error?.message || 'An unexpected error occurred';
-  $: errorCode = error?.code || 500;
+  let error = $derived(page.error);
+  let errorMessage = $derived(error?.message || 'An unexpected error occurred');
+  let errorCode = $derived(page.status || 500);
 </script>
 
 <svelte:head>

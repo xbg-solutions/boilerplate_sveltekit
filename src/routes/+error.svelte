@@ -5,7 +5,7 @@
   and recovery options based on error type.
 -->
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { browser } from '$app/environment';
   import { Button } from '$lib/components/ui/button';
   import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '$lib/components/ui/card';
@@ -26,8 +26,8 @@
   import { toastService as toast } from '@xbg.solutions/bpsk-core';
 
   // Error data from SvelteKit
-  let error = $derived($page.error);
-  let status = $derived($page.status);
+  let error = $derived(page.error);
+  let status = $derived(page.status);
   let errorMessage = $derived(error?.message || 'An unexpected error occurred');
 
   // Error type categorization
@@ -271,7 +271,7 @@
     const details = {
       status,
       message: errorMessage,
-      url: $page.url.pathname,
+      url: page.url.pathname,
       timestamp: new Date().toISOString(),
       userAgent: navigator.userAgent,
       referrer: document.referrer || 'Direct'
@@ -353,7 +353,7 @@
       
       <!-- Page Information -->
       <div class="text-sm text-gray-500 space-y-1">
-        <p><strong>Requested URL:</strong> {$page.url.pathname}{$page.url.search}</p>
+        <p><strong>Requested URL:</strong> {page.url.pathname}{page.url.search}</p>
         <p><strong>Timestamp:</strong> {new Date().toLocaleString()}</p>
         {#if retryCount > 0}
           <p><strong>Retry attempts:</strong> {retryCount}/{maxRetries}</p>
@@ -389,7 +389,7 @@
               <div><strong>Status Code:</strong> {status}</div>
               <div><strong>Error Type:</strong> {errorType}</div>
               <div><strong>Message:</strong> {errorMessage}</div>
-              <div><strong>Path:</strong> {$page.url.pathname}</div>
+              <div><strong>Path:</strong> {page.url.pathname}</div>
               <div><strong>Timestamp:</strong> {new Date().toISOString()}</div>
               {#if browser}
                 <div><strong>User Agent:</strong> {navigator.userAgent}</div>

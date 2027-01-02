@@ -12,7 +12,7 @@
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { Card, Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, Separator, Badge } from '$lib/components/ui';
   import { Calendar, Clock, Tag, Share2, Bookmark } from 'lucide-svelte';
 
@@ -66,7 +66,7 @@
   // Auto-generate breadcrumbs from route if not provided
   $effect(() => {
     if (showBreadcrumbs && breadcrumbs.length === 0) {
-      breadcrumbs = generateBreadcrumbs($page.url.pathname);
+      breadcrumbs = generateBreadcrumbs(page.url.pathname);
     }
   });
 

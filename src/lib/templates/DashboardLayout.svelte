@@ -9,7 +9,7 @@
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { Button, Card, Separator, Badge } from '$lib/components/ui';
   import { Menu, X, Home, Users, Settings, BarChart3, Bell } from 'lucide-svelte';
 
@@ -50,7 +50,7 @@
   let sidebarOpen = $state(false);
 
   // Current path for active nav item
-  let currentPath = $derived($page.url.pathname);
+  let currentPath = $derived(page.url.pathname);
 
   function toggleSidebar() {
     sidebarOpen = !sidebarOpen;

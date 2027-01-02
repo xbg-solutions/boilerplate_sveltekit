@@ -4,11 +4,34 @@ Read this before bumping `@xbg.solutions/bpsk-*` across a major. Each section
 says what actually changed in the packages, so the bump can be sized from
 facts rather than from svelte-check output.
 
-Peer requirements (all versions): `svelte ^5`, `@sveltejs/kit ^2`; `firebase
-^11 || ^12` (since 2.1.1; `^11` before) for `bpsk-utils-firebase-auth` and
-`bpsk-utils-file-upload` only.
+Peer requirements (from 2.2.0): `svelte ^5`, `@sveltejs/kit ^2.12 || ^3`; `firebase
+^11 || ^12 || ^13` for `bpsk-utils-firebase-auth`, `bpsk-utils-file-upload` and
+`bpsk-utils-presence` only. (2.1.1: kit `^2`, firebase `^11 || ^12`; before that
+firebase `^11`.)
 `bpsk-core` and `bpsk-utils-sanitizer` have no Firebase peer, so a project that
 consumes only those two may sit on any `firebase` version.
+
+## 2.1.1 → 2.2.0 — SvelteKit 3, Firebase 13 and Vitest 5 allowed
+
+No API change, and no consumer has to move: the peer ranges were widened, not
+shifted. `bpsk-utils-seo`'s `Seo.svelte` now reads `page` from `$app/state`
+(`$app/stores` is gone in SvelteKit 3), which needs SvelteKit 2.12 or later.
+`STANDARD_FIREBASE_MOCKS` in `bpsk-test-utils` is now typed as a `Record`.
+
+If you do move a product to the new majors:
+
+- **Firebase 13 needs Node 24.12+**, SvelteKit 3 needs Node 22.17+, Vite 8 and
+  TypeScript 6. Firebase 11/12 remain fine on Node 22.
+- `svelte.config.js` is no longer read. Pass its contents to `sveltekit()` in
+  `vite.config.ts`, with everything under `kit` moved to the top level. This
+  repo keeps them in `sveltekit.options.ts`.
+- `tsconfig.json` extends `$app/tsconfig`; `Handle` comes from
+  `@sveltejs/kit/hooks`.
+- If `manualChunks` sends all of `node_modules` to one vendor chunk, exclude
+  `@sveltejs/kit` or the build fails.
+- `$app/environment` still works at runtime but has no types; see
+  `src/app-environment.d.ts`.
+- TypeScript 6 stops loading `@types/*` automatically: list `"types": ["node"]`.
 
 ## 2.1.0 → 2.1.1 — compiled ESM carries explicit `.js` extensions; firebase 12 allowed
 

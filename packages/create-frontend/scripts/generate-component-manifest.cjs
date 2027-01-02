@@ -236,6 +236,11 @@ const EXTERNAL_STUBS = {
     navigating: 'const navigating = { subscribe: (fn) => { fn(null); return () => {}; } };',
     updated:    'const updated = { subscribe: (fn) => { fn(false); return () => {}; }, check: async () => false };',
   },
+  '$app/state': {
+    page:       "const page = { url: new URL('http://localhost/'), params: {}, data: {}, status: 200, error: null, route: { id: null }, state: {}, form: null };",
+    navigating: 'const navigating = { from: null, to: null, type: null };',
+    updated:    'const updated = { current: false, check: async () => false };',
+  },
   '$app/environment': {
     browser:  'const browser = typeof window !== "undefined";',
     dev:      'const dev = false;',

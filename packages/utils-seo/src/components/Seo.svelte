@@ -15,7 +15,7 @@
     />
 -->
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { APP_CONFIG } from '$lib/config/app.config';
 
   // Page-specific overrides
@@ -56,7 +56,7 @@
   let finalDescription = $derived(description || defaultDescription);
   let finalImage = $derived(image || defaultImage);
   let finalKeywords = $derived(keywords || defaultKeywords);
-  let currentUrl = $derived($page.url.href);
+  let currentUrl = $derived(page.url.href);
 
   // Make image URL absolute
   let absoluteImageUrl = $derived(finalImage.startsWith('http')
