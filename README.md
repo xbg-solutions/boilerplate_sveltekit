@@ -420,6 +420,3 @@ MIT License
 ---
 
 **Built by [XBG Solutions](https://xbg.solutions) for rapid MVP development and AI-assisted coding.**
-
-If this project helps you, please consider buying us a beer or two!
-https://xbg.solutions/donations
