@@ -7,6 +7,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ErrorTester, ErrorBoundaryTestHelpers, type ErrorTestConfig } from '$lib/utils/error-testing';
 
+// A timer can fire up to 1 ms early when measured with Date.now(), which rounds.
+const TIMER_SLACK_MS = 2;
+
 describe('ErrorTester', () => {
   beforeEach(() => {
     ErrorTester.resetCounter();
@@ -149,7 +152,7 @@ describe('ErrorTester', () => {
       }).rejects.toThrow('Async error #1');
       
       const endTime = Date.now();
-      expect(endTime - startTime).toBeGreaterThanOrEqual(50);
+      expect(endTime - startTime).toBeGreaterThanOrEqual(50 - TIMER_SLACK_MS);
     });
 
     it('should use default delay when none specified', async () => {
@@ -160,7 +163,7 @@ describe('ErrorTester', () => {
       }).rejects.toThrow('Asynchronous operation failed #1');
       
       const endTime = Date.now();
-      expect(endTime - startTime).toBeGreaterThanOrEqual(100); // Default delay
+      expect(endTime - startTime).toBeGreaterThanOrEqual(100 - TIMER_SLACK_MS); // Default delay
     });
 
     it('should create properly typed async errors', async () => {
@@ -410,7 +413,7 @@ describe('Integration Tests', () => {
     await expect(
       ErrorTester.triggerAsyncError({ message: 'Delayed error', delay: 25 })
     ).rejects.toThrow('Delayed error #2');
-    expect(Date.now() - startTime).toBeGreaterThanOrEqual(25);
+    expect(Date.now() - startTime).toBeGreaterThanOrEqual(25 - TIMER_SLACK_MS);
 
     // Verify counter is tracking correctly
     expect(ErrorTester.getErrorCount()).toBe(2);
