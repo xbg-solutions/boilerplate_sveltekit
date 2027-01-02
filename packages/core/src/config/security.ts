@@ -167,6 +167,12 @@ export const developmentSecurityConfig: SecurityConfig = {
     ...productionSecurityConfig.csp,
     scriptSrc: [
       ...productionSecurityConfig.csp.scriptSrc,
+      // DEV-ONLY, and needed: hooks.server.ts sets this CSP on the dev server,
+      // where SvelteKit starts the app from an inline script. Without it the
+      // script is blocked and every page in `npm run dev` stays blank.
+      // Production is unaffected: the built app's CSP hashes that script
+      // (`csp` in sveltekit.options.ts) and never uses this config.
+      "'unsafe-inline'",
       "'unsafe-eval'",
       "localhost:*",
       "127.0.0.1:*"

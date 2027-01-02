@@ -10,6 +10,7 @@ Consumer-facing detail lives in `UPGRADING.md`.
   consumers can stay on SvelteKit 2.12+ and Firebase 11/12.
 - Production build renders again: the vendor chunk no longer swallows SvelteKit's runtime.
 - `npm ci` runs `svelte-kit sync`, so check and tests work on a fresh clone.
+- `npm run dev` renders again: the dev-only CSP allows the inline startup script.
 - Carries everything from 2.1.1 below.
 
 ## 2.1.1 — 2026-09-05 (committed, tagged, not published; superseded by 2.2.0)
